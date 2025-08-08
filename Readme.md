@@ -21,7 +21,7 @@ model-to-png/
 ## Usage
 1. Open your terminal and navigate to the project directory:
    ```sh
-   cd /Users/haoting/Desktop/code/model-to-png
+   cd /Users/username/Desktop/code/model-to-png
    ```
 2. Run the rendering script using Blender in background mode:
    ```sh
@@ -40,7 +40,11 @@ model-to-png/
 - For more verbose output, consider running Blender with additional flags (e.g., `--verbose`).
 
 ## License
-Specify your license information here (e.g., MIT, Apache 2.0).
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
+
+[http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0)
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
 ## Acknowledgements
 - Blender Foundation for making Blender available as a versatile 3D tool.
