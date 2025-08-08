@@ -35,8 +35,22 @@ def render_gltf(gltf_path, output_path):
         cam = bpy.context.active_object
         bpy.context.scene.camera = cam
 
-    # Add light
-    bpy.ops.object.light_add(type='AREA', location=(5, -5, 5))
+    # Set up world environment for ambient light
+    world = bpy.context.scene.world
+    if world is None:
+        world = bpy.data.worlds.new("World")
+        bpy.context.scene.world = world
+    world.use_nodes = True
+    bg = world.node_tree.nodes.get('Background')
+    if bg:
+        bg.inputs['Color'].default_value = (1.0, 1.0, 1.0, 1.0)
+        bg.inputs['Strength'].default_value = 0.7
+
+    # Add a sun light for soft, natural shadows
+    bpy.ops.object.light_add(type='SUN', align='WORLD', location=(0, 5, 5), rotation=(0.785, 0, -0.785))
+    sun = bpy.context.active_object
+    sun.data.energy = 2
+    sun.data.angle = 0.1  # Radians. Larger angle gives softer shadows.
 
     # Center model
     for obj in bpy.context.scene.objects:
